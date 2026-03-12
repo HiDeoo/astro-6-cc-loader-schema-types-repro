@@ -1,5 +1,19 @@
 ---
+import type { CollectionEntry, ContentConfig, InferLoaderSchema } from "astro:content"
+import { getCollection } from "astro:content"
+import { z } from 'astro/zod'
 
+const entries = await getCollection('blog')
+
+type LoaderEntry = CollectionEntry<'blog'>
+type LoaderEntryData = LoaderEntry['data']
+//      ^ any
+
+type InferredEntryData = InferLoaderSchema<'blog'>
+//      ^ any
+
+type InlinedInferredEntryData = z.infer<Required<ContentConfig['collections']['blog']>['loader']['schema']>
+//                                                                     ^ Property 'loader' does not exist on type 'Required<CollectionConfig<BaseSchema, { name: string; load: () => Promise<void>; schema: ZodObject<{ test: ZodString; }, $strip>; }>>'.ts(2339)
 ---
 
 <html lang="en">
